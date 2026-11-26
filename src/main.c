@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "arquivo.h"
 #include "livro.h"
 #include "utils.h"
@@ -10,9 +11,10 @@ int main (){
     printf("Nesse sistema, voce podera cadastrar livros, alem de lista-los, armazena-los ou remove-los, caso necessario!\n");
     printf("Vamos nessa?\n");
 
-    // while (1){
+    while (1){
         
-        int opcao;
+        int opcao_principal = 0;
+        char opcao_secundaria[4];
         int entrada_valida = 0;
         int caractere;
 
@@ -31,18 +33,68 @@ int main (){
         do {
 
             printf("Selecione uma opcao, digitando o numero correspondente (de 1 a 8): ");
-            if ((scanf("%d", &opcao) == 1) && (opcao >= 1) && (opcao <= 8)){
+            if ((scanf("%d", &opcao_principal) == 1) && (opcao_principal >= 1) && (opcao_principal <= 8)){
                 entrada_valida = 1;
             } else {
                 printf("\nOpcao invalida! Tente novamente!\n");
             }
-            while((caractere = getchar() != '\n') && (caractere != EOF));
+            limpador_buffer(&caractere);
 
         } while (!entrada_valida && caractere != EOF);
 
-        
-        
-    // }
-    // Evitar o loop infinito nesse início de trabalho
-    return 0;
+        printf("\nOpcao selecionada: %d\n", opcao_principal);
+
+        switch (opcao_principal){
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                break;
+            case 7:
+                break;
+            case 8:
+                entrada_valida = 0;
+                printf("Parece que voce quer sair do programa. O que deseja fazer?\n");
+                printf("8.0 - Salvar e sair;\n");
+                printf("8.1 - Sair sem salvar;\n");
+                printf("8.2 - Voltar ao menu principal.\n\n");
+
+                do {
+
+                printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0): ");
+                fgets(opcao_secundaria, 4, stdin);
+                if (strlen(opcao_secundaria) > 3){
+                    opcao_secundaria[strcspn(opcao_secundaria, "\n")] = '\0';
+                }
+                if ((strcmp(opcao_secundaria, "8.0") == 0) || (strcmp(opcao_secundaria, "8.1") == 0) || (strcmp(opcao_secundaria, "8.2") == 0)){
+                    entrada_valida = 1;
+                } else {
+                    printf("\nOpcao invalida! Tente novamente!\n");
+                }
+
+                if(strchr(opcao_secundaria, '\n') == NULL){
+                    limpador_buffer(&caractere);
+                }
+
+                } while (!entrada_valida && caractere != EOF);
+
+                printf("\nOpcao selecionada: %s\n", opcao_secundaria);
+                if (strcmp(opcao_secundaria, "8.0") == 0) {
+                    return 0;
+                } else if (strcmp(opcao_secundaria, "8.1") == 0){
+                    return 0;
+                } else if (strcmp(opcao_secundaria, "8.2") == 0){
+                    break;
+                }
+        }
+
+    }
+
 }
