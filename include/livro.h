@@ -9,4 +9,7 @@ typedef struct {
     char categoria[50];
 } LIVRO;
 
+void cadastrar_livro(LIVRO **lista_livros, int *tam_atual);
+void listar_livros(LIVRO *lista_livros, int tam_atual);
+
 #endif
