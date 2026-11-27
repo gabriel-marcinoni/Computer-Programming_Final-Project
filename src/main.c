@@ -1,33 +1,40 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "arquivo.h"
 #include "livro.h"
 #include "utils.h"
 #include "vetor.h"
 
+#define TAM_INICIAL 2
+
 int main (){
 
-    printf("Ola! Seja bem-vindo(a) ao Sistema de Gerenciamento de Biblioteca!\n");
-    printf("Nesse sistema, voce podera cadastrar livros, alem de lista-los, armazena-los ou remove-los, caso necessario!\n");
-    printf("Vamos nessa?\n");
+    int tamanho_atual = TAM_INICIAL;
+    LIVRO *lista_livros = NULL;
+    aloca_vetor(&lista_livros, tamanho_atual);
+    if(lista_livros == NULL){
+        printf("Erro! Nao foi possivel alocar o vetor de livros, e por isso o programa sera encerrado :(\n");
+        return 1;
+    }
+    inicializa_vetor(lista_livros, tamanho_atual);
+
+    int opcao_principal;
+    char opcao_secundaria[4];
+
+    int caractere;
+    int entrada_valida;
+
+    mensagem_apresentacao();
 
     while (1){
         
-        int opcao_principal = 0;
-        char opcao_secundaria[4];
-        int entrada_valida = 0;
-        int caractere;
+        opcao_principal = 0;    
+        entrada_valida = 0;
+        
 
         // Opções do menu principal
-        printf("\nMENU PRINCIPAL\n");
-        printf("1 - Cadastrar livros\n");
-        printf("2 - Listar todos os livros\n");
-        printf("3 - Buscar livro\n");
-        printf("4 - Remover livro\n");
-        printf("5 - Salvar dados\n");
-        printf("6 - Carregar dados de arquivo\n");
-        printf("7 - Gerar relatorios\n");
-        printf("8 - Fechar o sistema\n\n");
+        mensagem_opcoes();
 
         // Testando a entrada do usuário em relação a opção
         do {
@@ -46,8 +53,10 @@ int main (){
 
         switch (opcao_principal){
             case 1:
+                cadastrar_livro(&lista_livros, &tamanho_atual);
                 break;
             case 2:
+                listar_livros(lista_livros, tamanho_atual);
                 break;
             case 3:
                 break;
@@ -61,16 +70,16 @@ int main (){
                 break;
             case 8:
                 entrada_valida = 0;
-                printf("Parece que voce quer sair do programa. O que deseja fazer?\n");
-                printf("8.0 - Salvar e sair;\n");
-                printf("8.1 - Sair sem salvar;\n");
-                printf("8.2 - Voltar ao menu principal.\n\n");
+                mensagem_opcoes_saida();
 
                 do {
 
                 printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0): ");
                 fgets(opcao_secundaria, 4, stdin);
-                if (strlen(opcao_secundaria) > 3){
+                if(strchr(opcao_secundaria, '\n') == NULL){
+                    limpador_buffer(&caractere);
+                }
+                else{
                     opcao_secundaria[strcspn(opcao_secundaria, "\n")] = '\0';
                 }
                 if ((strcmp(opcao_secundaria, "8.0") == 0) || (strcmp(opcao_secundaria, "8.1") == 0) || (strcmp(opcao_secundaria, "8.2") == 0)){
@@ -79,16 +88,14 @@ int main (){
                     printf("\nOpcao invalida! Tente novamente!\n");
                 }
 
-                if(strchr(opcao_secundaria, '\n') == NULL){
-                    limpador_buffer(&caractere);
-                }
-
                 } while (!entrada_valida && caractere != EOF);
 
                 printf("\nOpcao selecionada: %s\n", opcao_secundaria);
                 if (strcmp(opcao_secundaria, "8.0") == 0) {
+                    free(lista_livros);
                     return 0;
                 } else if (strcmp(opcao_secundaria, "8.1") == 0){
+                    free(lista_livros);
                     return 0;
                 } else if (strcmp(opcao_secundaria, "8.2") == 0){
                     break;
