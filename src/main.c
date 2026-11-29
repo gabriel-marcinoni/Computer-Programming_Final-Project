@@ -20,7 +20,7 @@ int main (){
     inicializa_vetor(lista_livros, tamanho_atual);
 
     int opcao_principal;
-    char opcao_secundaria[4];
+    char opcao_secundaria[100];
 
     int caractere;
     int entrada_valida;
@@ -75,13 +75,16 @@ int main (){
                 do {
 
                 printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0): ");
-                fgets(opcao_secundaria, 4, stdin);
+                fgets(opcao_secundaria, 100, stdin);
                 if(strchr(opcao_secundaria, '\n') == NULL){
                     limpador_buffer(&caractere);
                 }
                 else{
                     opcao_secundaria[strcspn(opcao_secundaria, "\n")] = '\0';
                 }
+
+                remove_espacos_beiradas(opcao_secundaria);
+
                 if ((strcmp(opcao_secundaria, "8.0") == 0) || (strcmp(opcao_secundaria, "8.1") == 0) || (strcmp(opcao_secundaria, "8.2") == 0)){
                     entrada_valida = 1;
                 } else {
