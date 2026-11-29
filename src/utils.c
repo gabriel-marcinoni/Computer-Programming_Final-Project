@@ -1,4 +1,7 @@
 #include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#include "livro.h"
 #include "utils.h"
 
 void mensagem_apresentacao(){
@@ -26,6 +29,152 @@ void mensagem_opcoes_saida(){
     printf("8.2 - Voltar ao menu principal.\n\n");
 }
 
+void mensagem_opcoes_listagem(){
+    printf("Como deseja ordenar a lista?\n");
+    printf("2.0 - Ordenar por ID;\n");
+    printf("2.1 - Ordenar por titulo;\n");
+    printf("2.2 - Ordenar por autor;\n");
+    printf("2.3 - Ordenar por ano;\n");
+    printf("2.4 - Ordenar por categoria;\n");
+    printf("2.5 - Nao ordenar.\n\n");
+}
+
 void limpador_buffer (int *ch){
     while((*ch = getchar()) != '\n' && *ch != EOF);
+}
+
+void remove_espacos_beiradas (char *string){
+
+    // 1. Avança o ponteiro inicial sobre os espaços do começo
+    char *inicio = string;
+    while (isspace((unsigned char)*inicio)) {
+        inicio++;
+    }
+
+    // 2. Encontra o fim da string e recua sobre os espaços do final
+    char *fim = inicio + strlen(inicio);
+    while (fim > inicio && isspace((unsigned char)*(fim - 1))) {
+        fim--;
+    }
+
+    // 3. Termina a string no novo fim
+    *fim = '\0';
+
+    // 4. Se houve espaços no início, move o conteúdo para o começo do buffer
+    if (inicio != string) {
+        memmove(string, inicio, fim - inicio + 1); // +1 para copiar o '\0'
+    }
+
+}
+
+void remove_espacos_entre_palavras (char *string){
+    int i = 0;
+    int j;
+    int len = strlen(string);
+    while(i < len){
+        if((string[i] == ' ') && (string[i + 1] == ' ')){
+            for(j = i; j < len; j++){
+                string[j] = string[j + 1];
+            }
+            len--;
+        }
+        else{
+            i++;
+        }
+          
+    }
+
+}
+
+int comparar_crescente_id(const void *p1, const void *p2){
+    const LIVRO *a = (const LIVRO *)p1;
+    const LIVRO *b = (const LIVRO *)p2;
+
+    const int s1 = (*a).id;
+    const int s2 = (*b).id;
+
+    return (s1 > s2) - (s1 < s2);
+
+}
+
+int comparar_crescente_ano(const void *p1, const void *p2){
+    const LIVRO *a = (const LIVRO *)p1;
+    const LIVRO *b = (const LIVRO *)p2;
+
+    const int s1 = (*a).ano;
+    const int s2 = (*b).ano;
+
+    return (s1 > s2) - (s1 < s2); 
+}
+
+int sem_diferenciar_maiuscula_minuscula_titulo(const void *p1, const void *p2){ 
+    const LIVRO *a = (const LIVRO *)p1; // Como p1 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
+    const LIVRO *b = (const LIVRO *)p2; // Como p2 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
+
+    const char *s1 = (*a).titulo; // Como a é um ponteiro pra struct, a variável s1 guardará o endereço do primeiro elemento da primeira string
+    const char *s2 = (*b).titulo; // Como b é um ponteiro pra struct, a variável s2 guardará o endereço do primeiro elemento da segunda string
+
+    while (*s1 != '\0' && *s2 != '\0') {
+        unsigned char c1 = (unsigned char)*s1; // c1 recebe o valor contido no endereço do elemento atual da primeira string
+        unsigned char c2 = (unsigned char)*s2; // c2 recebe o valor contido no endereço do elemento atual da segunda string
+
+        int l1 = tolower(c1); // converte c1 para minúscula
+        int l2 = tolower(c2); // converte c2 para minuscula
+
+        if (l1 != l2)
+            return l1 - l2; // negativo se l1 < l2, zero se l1 = l2, positivo se l1 > l2
+
+        s1++; // Incremento do endereço de s1 em 1 byte
+        s2++; // Incremento do endereço de s2 em 1 byte
+    }
+
+    return (unsigned char)*s1 - (unsigned char)*s2; // se os nomes são iguais, s1 = s2, retorna 0
+}
+
+int sem_diferenciar_maiuscula_minuscula_autor(const void *p1, const void *p2){ 
+    const LIVRO *a = (const LIVRO *)p1; // Como p1 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
+    const LIVRO *b = (const LIVRO *)p2; // Como p2 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
+
+    const char *s1 = (*a).autor; // Como a é um ponteiro pra struct, a variável s1 guardará o endereço do primeiro elemento da primeira string
+    const char *s2 = (*b).autor; // Como b é um ponteiro pra struct, a variável s2 guardará o endereço do primeiro elemento da segunda string
+
+    while (*s1 != '\0' && *s2 != '\0') {
+        unsigned char c1 = (unsigned char)*s1; // c1 recebe o valor contido no endereço do elemento atual da primeira string
+        unsigned char c2 = (unsigned char)*s2; // c2 recebe o valor contido no endereço do elemento atual da segunda string
+
+        int l1 = tolower(c1); // converte c1 para minúscula
+        int l2 = tolower(c2); // converte c2 para minuscula
+
+        if (l1 != l2)
+            return l1 - l2; // negativo se l1 < l2, zero se l1 = l2, positivo se l1 > l2
+
+        s1++; // Incremento do endereço de s1 em 1 byte
+        s2++; // Incremento do endereço de s2 em 1 byte
+    }
+
+    return (unsigned char)*s1 - (unsigned char)*s2; // se os nomes são iguais, s1 = s2, retorna 0
+}
+
+int sem_diferenciar_maiuscula_minuscula_categoria(const void *p1, const void *p2){ 
+    const LIVRO *a = (const LIVRO *)p1; // Como p1 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
+    const LIVRO *b = (const LIVRO *)p2; // Como p2 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
+
+    const char *s1 = (*a).categoria; // Como a é um ponteiro pra struct, a variável s1 guardará o endereço do primeiro elemento da primeira string
+    const char *s2 = (*b).categoria; // Como b é um ponteiro pra struct, a variável s2 guardará o endereço do primeiro elemento da segunda string
+
+    while (*s1 != '\0' && *s2 != '\0') {
+        unsigned char c1 = (unsigned char)*s1; // c1 recebe o valor contido no endereço do elemento atual da primeira string
+        unsigned char c2 = (unsigned char)*s2; // c2 recebe o valor contido no endereço do elemento atual da segunda string
+
+        int l1 = tolower(c1); // converte c1 para minúscula
+        int l2 = tolower(c2); // converte c2 para minuscula
+
+        if (l1 != l2)
+            return l1 - l2; // negativo se l1 < l2, zero se l1 = l2, positivo se l1 > l2
+
+        s1++; // Incremento do endereço de s1 em 1 byte
+        s2++; // Incremento do endereço de s2 em 1 byte
+    }
+
+    return (unsigned char)*s1 - (unsigned char)*s2; // se os nomes são iguais, s1 = s2, retorna 0
 }
