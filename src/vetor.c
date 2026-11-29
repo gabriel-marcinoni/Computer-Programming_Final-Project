@@ -1,6 +1,8 @@
 #include <stdlib.h>
+#include <string.h>
 #include "livro.h"
 #include "vetor.h"
+#include "utils.h"
 
 void aloca_vetor(LIVRO **vetor, int tam_atual){
     *vetor = malloc(tam_atual * sizeof(LIVRO));
@@ -32,4 +34,54 @@ int aumenta_vetor(LIVRO **vetor, int *tam_atual){
     else{
         return 0;
     }
+}
+
+void ordenar_titulo(LIVRO *vetor, int tam_atual){
+    int i = 0;
+    int tam_ordenacao;
+    while((i < tam_atual) && (vetor[i].id != 0)){
+        i++;
+    }
+    tam_ordenacao = i;
+    qsort(vetor, tam_ordenacao, sizeof vetor[0], sem_diferenciar_maiuscula_minuscula_titulo);
+}
+
+void ordenar_autor(LIVRO *vetor, int tam_atual){
+    int i = 0;
+    int tam_ordenacao;
+    while((i < tam_atual) && (vetor[i].id != 0)){
+        i++;
+    }
+    tam_ordenacao = i;
+    qsort(vetor, tam_ordenacao, sizeof vetor[0], sem_diferenciar_maiuscula_minuscula_autor);
+}
+
+void ordenar_categoria(LIVRO *vetor, int tam_atual){
+    int i = 0;
+    int tam_ordenacao;
+    while((i < tam_atual) && (vetor[i].id != 0)){
+        i++;
+    }
+    tam_ordenacao = i;
+    qsort(vetor, tam_ordenacao, sizeof vetor[0], sem_diferenciar_maiuscula_minuscula_categoria);
+}
+
+void ordenar_id(LIVRO *vetor, int tam_atual){
+    int i = 0;
+    int tam_ordenacao;
+    while((i < tam_atual) && (vetor[i].id != 0)){
+        i++;
+    }
+    tam_ordenacao = i;
+    qsort(vetor, tam_ordenacao, sizeof vetor[0], comparar_crescente_id);
+}
+
+void ordenar_ano(LIVRO *vetor, int tam_atual){
+    int i = 0;
+    int tam_ordenacao;
+    while((i < tam_atual) && (vetor[i].id != 0)){
+        i++;
+    }
+    tam_ordenacao = i;
+    qsort(vetor, tam_ordenacao, sizeof vetor[0], comparar_crescente_ano);
 }
