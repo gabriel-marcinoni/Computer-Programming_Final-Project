@@ -265,3 +265,66 @@ void buscar_livro(LIVRO *lista_livros, int tam_atual){
     }
 
 }
+
+void remover_livro(LIVRO **lista_livros, int *tam_atual){
+    if ((*lista_livros)[0].id == 0){
+        printf("Nao ha livros registrados ate o momento!\n");
+        return;
+    }
+
+    int i = 0;
+    printf("\nLIVROS\n");
+    while((i < *tam_atual) && ((*lista_livros)[i].id != 0)){
+        printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", (*lista_livros)[i].id, (*lista_livros)[i].titulo, (*lista_livros)[i].autor, (*lista_livros)[i].ano, (*lista_livros)[i].categoria);
+        i++;
+    }
+
+    int id_removido;
+    int entrada_valida = 0;
+    int caractere;
+
+    do{
+        printf("\nDigite o ID do livro que deseja remover: ");
+        if (scanf("%d", &id_removido) == 1){
+            entrada_valida = 1;
+        } else {
+            printf("ID invalido! Tente novamente!\n");
+        }
+        limpador_buffer(&caractere);
+    } while (!entrada_valida && caractere != EOF);
+
+    i = 0;
+    int j;
+    int posicao = -1;
+    while((i < *tam_atual) && ((*lista_livros)[i].id != 0)){
+        if((*lista_livros)[i].id == id_removido){
+            posicao = i;
+            break;
+        }
+        i++;
+    }
+
+    if (posicao == -1){
+        printf("Nao foi possivel remover o livro. ID não encontrado!\n");
+    }
+    else{
+        j = posicao;
+        while((j < (*tam_atual - 1)) && ((*lista_livros)[j].id != 0)){
+            (*lista_livros)[j].id = (*lista_livros)[j + 1].id;
+            strcpy((*lista_livros)[j].titulo, (*lista_livros)[j + 1].titulo);
+            strcpy((*lista_livros)[j].autor, (*lista_livros)[j + 1].autor);
+            (*lista_livros)[j].ano = (*lista_livros)[j + 1].ano;
+            strcpy((*lista_livros)[j].categoria, (*lista_livros)[j + 1].categoria);
+            j++;
+        }
+
+        (*lista_livros)[*tam_atual - 1].id = 0;
+        (*lista_livros)[*tam_atual - 1].titulo[0] = '\0';
+        (*lista_livros)[*tam_atual - 1].autor[0] = '\0';
+        (*lista_livros)[*tam_atual - 1].ano = 0;
+        (*lista_livros)[*tam_atual - 1].categoria[0] = '\0';
+
+        diminui_vetor(lista_livros, tam_atual);
+    }
+
+}

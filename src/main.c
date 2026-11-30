@@ -62,6 +62,7 @@ int main (){
                 buscar_livro(lista_livros, tamanho_atual);
                 break;
             case 4:
+                remover_livro(&lista_livros, &tamanho_atual);
                 break;
             case 5:
                 break;
