@@ -41,7 +41,7 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
             } while (!entrada_valida && caractere != EOF);
 
             do{
-                printf("\nDigite o titulo do livro: ");
+                printf("\nDigite o titulo do livro (ate 100 caracteres): ");
                 fgets((*lista_livros)[i].titulo, 100, stdin);
                 if(strchr((*lista_livros)[i].titulo, '\n') == NULL){
                     limpador_buffer(&caractere);
@@ -57,7 +57,7 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
             } while ((*lista_livros)[i].titulo[0] == '\0');
 
             do{
-                printf("\nDigite o autor do livro: ");
+                printf("\nDigite o autor do livro (ate 100 caracteres): ");
                 fgets((*lista_livros)[i].autor, 100, stdin);
                 if(strchr((*lista_livros)[i].autor, '\n') == NULL){
                     limpador_buffer(&caractere);
@@ -85,7 +85,7 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
             } while (!entrada_valida && caractere != EOF);
 
             do{
-                printf("\nDigite a categoria do livro: ");
+                printf("\nDigite a categoria do livro (ate 100 caracteres): ");
                 fgets((*lista_livros)[i].categoria, 50, stdin);
                 if(strchr((*lista_livros)[i].categoria, '\n') == NULL){
                     limpador_buffer(&caractere);
@@ -114,14 +114,14 @@ void listar_livros(LIVRO *lista_livros, int tam_atual){
 
     mensagem_opcoes_listagem();
 
-    char opcao_secundaria[4];
+    char opcao_secundaria[100];
     int caractere;
     int entrada_valida = 0;
     
     do {
 
         printf("Selecione uma opcao, digitando a string correspondente (ex: 2.0): ");
-        fgets(opcao_secundaria, 4, stdin);
+        fgets(opcao_secundaria, 100, stdin);
         if(strchr(opcao_secundaria, '\n') == NULL){
             limpador_buffer(&caractere);
         }
@@ -156,6 +156,112 @@ void listar_livros(LIVRO *lista_livros, int tam_atual){
     while((i < tam_atual) && (lista_livros[i].id != 0)){
         printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
         i++;
+    }
+
+}
+
+void buscar_livro(LIVRO *lista_livros, int tam_atual){
+
+    if (lista_livros[0].id == 0){
+        printf("Nao ha livros registrados ate o momento!\n");
+        return;
+    }
+
+    char opcao_secundaria[100];
+    char substring[50];
+    int caractere;
+    int entrada_valida = 0;
+
+    mensagem_opcoes_busca();
+
+    do {
+
+        printf("Selecione uma opcao, digitando a string correspondente (ex: 3.0): ");
+        fgets(opcao_secundaria, 100, stdin);
+        if(strchr(opcao_secundaria, '\n') == NULL){
+            limpador_buffer(&caractere);
+        }
+        else{
+            opcao_secundaria[strcspn(opcao_secundaria, "\n")] = '\0';
+        }
+
+        remove_espacos_beiradas(opcao_secundaria);
+
+        if ((strcmp(opcao_secundaria, "3.0") == 0) || (strcmp(opcao_secundaria, "3.1") == 0) || (strcmp(opcao_secundaria, "3.2") == 0)){
+            entrada_valida = 1;
+        } else {
+            printf("\nOpcao invalida! Tente novamente!\n");
+        }
+
+    } while (!entrada_valida && caractere != EOF);
+
+    do{
+        printf("\nDigite a palavra ou frase a ser buscada (ate 50 caracteres): ");
+        fgets(substring, 50, stdin);
+        if(strchr(substring, '\n') == NULL){
+            limpador_buffer(&caractere);
+        }
+        else{
+            substring[strcspn(substring, "\n")] = '\0';
+        }
+        remove_espacos_beiradas(substring);
+        remove_espacos_entre_palavras(substring);
+        if(substring[0] == '\0'){
+            printf("Nao digitou nada. Tente novamente.\n");
+        }
+    } while (substring[0] == '\0');
+
+    int i = 0;
+    int j;
+    int encontrado = 0;
+    int len_string;
+    int len_substring = strlen(substring);
+    
+    if (strcmp(opcao_secundaria, "3.0") == 0) {
+        while((i < tam_atual) && (lista_livros[i].id != 0)){
+            len_string = strlen(lista_livros[i].titulo);
+            for(j = 0; j <= (len_string - len_substring); j++){
+                if(strncmp(lista_livros[i].titulo, substring, len_substring) == 0){
+                    encontrado = 1;
+                    printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
+                    break;
+                }
+            }
+            i++;
+        }
+        if(encontrado == 0){
+            printf("Nenhuma correspondencia para '%s' no campo titulo!\n", substring);
+        }
+    } else if (strcmp(opcao_secundaria, "3.1") == 0){
+        while((i < tam_atual) && (lista_livros[i].id != 0)){
+            len_string = strlen(lista_livros[i].autor);
+            for(j = 0; j <= (len_string - len_substring); j++){
+                if(strncmp(lista_livros[i].autor, substring, len_substring) == 0){
+                    encontrado = 1;
+                    printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
+                    break;
+                }
+            }
+            i++;
+        }
+        if(encontrado == 0){
+            printf("Nenhuma correspondencia para '%s' no campo autor!\n", substring);
+        }        
+    } else if (strcmp(opcao_secundaria, "3.2") == 0){
+        while((i < tam_atual) && (lista_livros[i].id != 0)){
+            len_string = strlen(lista_livros[i].categoria);
+            for(j = 0; j <= (len_string - len_substring); j++){
+                if(strncmp(lista_livros[i].categoria, substring, len_substring) == 0){
+                    encontrado = 1;
+                    printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
+                    break;
+                }
+            }
+            i++;
+        }  
+        if(encontrado == 0){
+            printf("Nenhuma correspondencia para '%s' no campo categoria!\n", substring);
+        }       
     }
 
 }

@@ -12,14 +12,14 @@ void mensagem_apresentacao(){
 
 void mensagem_opcoes(){
     printf("\nMENU PRINCIPAL\n");
-    printf("1 - Cadastrar livros\n");
-    printf("2 - Listar todos os livros\n");
-    printf("3 - Buscar livro\n");
-    printf("4 - Remover livro\n");
-    printf("5 - Salvar dados\n");
-    printf("6 - Carregar dados de arquivo\n");
-    printf("7 - Gerar relatorios\n");
-    printf("8 - Fechar o sistema\n\n");
+    printf("1 - Cadastrar livros;\n");
+    printf("2 - Ordenar e listar todos os livros;\n");
+    printf("3 - Buscar livro;\n");
+    printf("4 - Remover livro;\n");
+    printf("5 - Salvar dados;\n");
+    printf("6 - Carregar dados de arquivo;\n");
+    printf("7 - Gerar relatorios;\n");
+    printf("8 - Fechar o sistema.\n\n");
 }
 
 void mensagem_opcoes_saida(){
@@ -37,6 +37,13 @@ void mensagem_opcoes_listagem(){
     printf("2.3 - Ordenar por ano;\n");
     printf("2.4 - Ordenar por categoria;\n");
     printf("2.5 - Nao ordenar.\n\n");
+}
+
+void mensagem_opcoes_busca(){
+    printf("Deseja fazer a busca por qual campo?\n");
+    printf("3.0 - Busca por titulo;\n");
+    printf("3.1 - Busca por autor;\n");
+    printf("3.2 - Busca por categoria.\n\n");
 }
 
 void limpador_buffer (int *ch){

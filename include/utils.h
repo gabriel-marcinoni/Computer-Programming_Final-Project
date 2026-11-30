@@ -5,6 +5,7 @@ void mensagem_apresentacao();
 void mensagem_opcoes();
 void mensagem_opcoes_saida();
 void mensagem_opcoes_listagem();
+void mensagem_opcoes_busca();
 
 void limpador_buffer (int *ch);
 
