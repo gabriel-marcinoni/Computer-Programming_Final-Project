@@ -36,6 +36,21 @@ int aumenta_vetor(LIVRO **vetor, int *tam_atual){
     }
 }
 
+void diminui_vetor(LIVRO **vetor, int *tam_atual){
+    if (*tam_atual < 2){
+        return;
+    }
+
+    int tamanho_temp = *tam_atual - 1;
+    LIVRO *temp = realloc(*vetor, tamanho_temp * sizeof(*temp));
+
+    if(temp != NULL){
+        *vetor = temp;
+        *tam_atual = tamanho_temp;
+    }
+
+}
+
 void ordenar_titulo(LIVRO *vetor, int tam_atual){
     int i = 0;
     int tam_ordenacao;
