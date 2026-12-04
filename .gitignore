@@ -1,10 +1,14 @@
 # Executáveis
 *.exe
 *.out
+/projetofinal_gerenciamento-livros
 
 # Arquivos objeto
 *.o
 
 # Arquivo com instruções do projeto
 /instrucoes-projeto.txt
+
+#Arquivos gerados durante a execução do programa
 /livros.txt
+/livros.dat
