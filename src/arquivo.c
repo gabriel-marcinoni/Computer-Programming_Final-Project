@@ -8,6 +8,19 @@
 
 #define TAM_INICIAL 2
 
+int detecta_id_repetido(LIVRO **lista_livros, int *tam_atual){
+    int repetido = 0;
+    for(int i = 0; i < *tam_atual; i++){
+        for(int j = 0; j < i; j++){
+            if((*lista_livros)[j].id == (*lista_livros)[i].id){
+                repetido = 1;
+                break;
+            }
+        }
+    }
+    return repetido;
+}
+
 void salvar_arquivo_texto(LIVRO *lista_livros, int tam_atual){
     FILE *fp;
     fp = fopen("livros.txt", "w");
@@ -23,12 +36,12 @@ void salvar_arquivo_texto(LIVRO *lista_livros, int tam_atual){
     fclose(fp);
 }
 
-void carregar_arquivo_texto(LIVRO **lista_livros, int *tam_atual){
+int carregar_arquivo_texto(LIVRO **lista_livros, int *tam_atual){
     FILE *fp;
     fp = fopen("livros.txt", "r");
     if (fp == NULL){
         fprintf(stderr, "Nao foi possivel localizar um arquivo de texto chamado 'livros.txt'!\n");
-        return;
+        return 1;
     }
 
     int i = 0;
@@ -40,13 +53,16 @@ void carregar_arquivo_texto(LIVRO **lista_livros, int *tam_atual){
             i++;
             if ((*lista_livros)[*tam_atual - 1].id != 0){
                 if(aumenta_vetor(lista_livros, tam_atual) == 0){
-                    printf("Erro! Nao foi possivel salvar mais livros!\n");
-                    return;
+                    printf("Erro! So salvou %d livros. Nao foi possivel salvar mais livros!\n", i);
+                    return 0;
                 }
             }
         }
     }
-    fclose(fp);    
+
+    fclose(fp);
+    
+    return 0;
 }
 
 void salvar_arquivo_binario(LIVRO *lista_livros, int tam_atual){
@@ -64,12 +80,12 @@ void salvar_arquivo_binario(LIVRO *lista_livros, int tam_atual){
     fclose(fp);
 }
 
-void carregar_arquivo_binario(LIVRO **lista_livros, int *tam_atual){
+int carregar_arquivo_binario(LIVRO **lista_livros, int *tam_atual){
     FILE *fp;
     fp = fopen("livros.dat", "rb");
     if (fp == NULL){
         fprintf(stderr, "Nao foi possivel salvar o arquivo binario!\n");
-        return;
+        return 1;
     }
     int i = 0;
     LIVRO temp;
@@ -81,11 +97,13 @@ void carregar_arquivo_binario(LIVRO **lista_livros, int *tam_atual){
         if ((*lista_livros)[*tam_atual - 1].id != 0){
             if(aumenta_vetor(lista_livros, tam_atual) == 0){
                 printf("Erro! Nao foi possivel salvar mais livros!\n");
-                return;
+                return 0;
             }
         }
     }
     fclose(fp);
+
+    return 0;
 }
 
 
@@ -156,7 +174,9 @@ int carregamento_arquivo(LIVRO **lista_livros, int *tam_atual){
 
     } while (!entrada_valida && caractere != EOF);
 
-    free(*lista_livros);
+    LIVRO *backup = *lista_livros;
+    int tam_backup = *tam_atual;
+
     *lista_livros = NULL;
     *tam_atual = TAM_INICIAL;
 
@@ -165,14 +185,56 @@ int carregamento_arquivo(LIVRO **lista_livros, int *tam_atual){
         printf("Erro! Nao foi possivel alocar o vetor, e por isso o programa sera encerrado!\n");
         return 1;
     }
+
     inicializa_vetor(*lista_livros, *tam_atual);
+
+    int resultado_carregamento;
     
     if (strcmp(opcao_secundaria, "6.0") == 0) {
-        carregar_arquivo_texto(lista_livros, tam_atual);        
+        resultado_carregamento = carregar_arquivo_texto(lista_livros, tam_atual);        
     } else if (strcmp(opcao_secundaria, "6.1") == 0){
-        carregar_arquivo_binario(lista_livros, tam_atual);
+        resultado_carregamento = carregar_arquivo_binario(lista_livros, tam_atual);
     }
 
+    if((detecta_id_repetido(lista_livros, tam_atual) == 1) && (resultado_carregamento == 0)){
+        printf("Nao foi possivel carregar dados do arquivo. Detectado pelo menos um ID repetido!\n");
+    }
+
+    if((resultado_carregamento == 1) || ((detecta_id_repetido(lista_livros, tam_atual) == 1) && (resultado_carregamento == 0))){
+
+        free(*lista_livros);
+        *lista_livros = NULL;
+        *tam_atual = TAM_INICIAL;
+        aloca_vetor(lista_livros, *tam_atual);
+        if(*lista_livros == NULL){
+            printf("Erro! Nao foi possivel alocar o vetor, e por isso o programa sera encerrado!\n");
+            return 1;
+        }
+        inicializa_vetor(*lista_livros, *tam_atual);
+
+        *tam_atual = tam_backup;
+        int i = 0;
+
+        while ((i < *tam_atual) || ((backup[i].id != 0))){
+            (*lista_livros)[i].id = backup[i].id;
+            strcpy((*lista_livros)[i].titulo, backup[i].titulo);
+            strcpy((*lista_livros)[i].autor, backup[i].autor);
+            (*lista_livros)[i].ano = backup[i].ano;
+            strcpy((*lista_livros)[i].categoria, backup[i].categoria);
+
+            if ((*lista_livros)[*tam_atual - 1].id != 0){
+                if(aumenta_vetor(lista_livros, tam_atual) == 0){
+                    printf("Erro! Nao foi possivel salvar mais livros!\n");
+                    return 0;
+                }
+            }
+
+            i++;
+        }
+ 
+    }
+
+    free(backup);
     return 0;
 
 }
