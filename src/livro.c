@@ -51,10 +51,10 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
                 }
                 remove_espacos_beiradas((*lista_livros)[i].titulo);
                 remove_espacos_entre_palavras((*lista_livros)[i].titulo);
-                if((*lista_livros)[i].titulo[0] == '\0'){
-                    printf("Nao digitou nada. Tente novamente.\n");
+                if(((*lista_livros)[i].titulo[0] == '\0') || (strchr((*lista_livros)[i].titulo, '|') != NULL)){
+                    printf("Nao digitou nada ou escreveu '|'. Tente novamente.\n");
                 }
-            } while ((*lista_livros)[i].titulo[0] == '\0');
+            } while (((*lista_livros)[i].titulo[0] == '\0') || (strchr((*lista_livros)[i].titulo, '|') != NULL));
 
             do{
                 printf("\nDigite o autor do livro (ate 100 caracteres): ");
@@ -67,10 +67,10 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
                 }
                 remove_espacos_beiradas((*lista_livros)[i].autor);
                 remove_espacos_entre_palavras((*lista_livros)[i].autor);
-                if((*lista_livros)[i].autor[0] == '\0'){
-                    printf("Nao digitou nada. Tente novamente.\n");
+                if(((*lista_livros)[i].autor[0] == '\0') || (strchr((*lista_livros)[i].autor, '|') != NULL)){
+                    printf("Nao digitou nada ou escreveu '|'. Tente novamente.\n");
                 }
-            } while ((*lista_livros)[i].autor[0] == '\0');
+            } while (((*lista_livros)[i].autor[0] == '\0') || (strchr((*lista_livros)[i].autor, '|') != NULL));
 
             entrada_valida = 0;
 
@@ -85,7 +85,7 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
             } while (!entrada_valida && caractere != EOF);
 
             do{
-                printf("\nDigite a categoria do livro (ate 100 caracteres): ");
+                printf("\nDigite a categoria do livro (ate 50 caracteres): ");
                 fgets((*lista_livros)[i].categoria, 50, stdin);
                 if(strchr((*lista_livros)[i].categoria, '\n') == NULL){
                     limpador_buffer(&caractere);
@@ -95,10 +95,10 @@ void cadastrar_livro(LIVRO **lista_livros, int *tam_atual){
                 }
                 remove_espacos_beiradas((*lista_livros)[i].categoria);
                 remove_espacos_entre_palavras((*lista_livros)[i].categoria);
-                if((*lista_livros)[i].categoria[0] == '\0'){
-                    printf("Nao digitou nada. Tente novamente.\n");
+                if(((*lista_livros)[i].categoria[0] == '\0') || (strchr((*lista_livros)[i].categoria, '|') != NULL)){
+                    printf("Nao digitou nada ou escreveu '|'. Tente novamente.\n");
                 }
-            } while ((*lista_livros)[i].categoria[0] == '\0');
+            } while (((*lista_livros)[i].categoria[0] == '\0') || (strchr((*lista_livros)[i].categoria, '|') != NULL));
 
             break;
         }
