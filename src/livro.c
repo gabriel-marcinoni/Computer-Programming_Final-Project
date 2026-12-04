@@ -221,7 +221,7 @@ void buscar_livro(LIVRO *lista_livros, int tam_atual){
         while((i < tam_atual) && (lista_livros[i].id != 0)){
             len_string = strlen(lista_livros[i].titulo);
             for(j = 0; j <= (len_string - len_substring); j++){
-                if(strncmp(lista_livros[i].titulo, substring, len_substring) == 0){
+                if(strncmp(&lista_livros[i].titulo[j], substring, len_substring) == 0){
                     encontrado = 1;
                     printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
                     break;
@@ -236,7 +236,7 @@ void buscar_livro(LIVRO *lista_livros, int tam_atual){
         while((i < tam_atual) && (lista_livros[i].id != 0)){
             len_string = strlen(lista_livros[i].autor);
             for(j = 0; j <= (len_string - len_substring); j++){
-                if(strncmp(lista_livros[i].autor, substring, len_substring) == 0){
+                if(strncmp(&lista_livros[i].autor[j], substring, len_substring) == 0){
                     encontrado = 1;
                     printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
                     break;
@@ -251,7 +251,7 @@ void buscar_livro(LIVRO *lista_livros, int tam_atual){
         while((i < tam_atual) && (lista_livros[i].id != 0)){
             len_string = strlen(lista_livros[i].categoria);
             for(j = 0; j <= (len_string - len_substring); j++){
-                if(strncmp(lista_livros[i].categoria, substring, len_substring) == 0){
+                if(strncmp(&lista_livros[i].categoria[j], substring, len_substring) == 0){
                     encontrado = 1;
                     printf("ID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", lista_livros[i].id, lista_livros[i].titulo, lista_livros[i].autor, lista_livros[i].ano, lista_livros[i].categoria);
                     break;
@@ -325,6 +325,68 @@ void remover_livro(LIVRO **lista_livros, int *tam_atual){
         (*lista_livros)[*tam_atual - 1].categoria[0] = '\0';
 
         diminui_vetor(lista_livros, tam_atual);
+    }
+
+}
+
+void gerar_relatorio(LIVRO *lista_livros, int tam_atual){
+
+    if (lista_livros[0].id == 0){
+        printf("Nao ha livros registrados ate o momento!\n");
+        return;
+    }
+
+    int i = 0;
+
+    while((i < tam_atual) && (lista_livros[i].id != 0)){
+        i++;
+    }
+
+    int qtd_livros = i;
+
+    printf("\nQuantidade total de livros: %d\n", qtd_livros);
+    LIVRO temp[qtd_livros];
+    i = 0;
+    
+    while(i < qtd_livros){
+        temp[i].id = lista_livros[i].id;
+        strcpy(temp[i].titulo, lista_livros[i].titulo);
+        strcpy(temp[i].autor, lista_livros[i].autor);
+        temp[i].ano = lista_livros[i].ano;
+        strcpy(temp[i].categoria, lista_livros[i].categoria);
+        i++;
+    }
+
+    ordenar_ano(temp, qtd_livros);
+
+    printf("Livro mais antigo:\nID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", temp[0].id, temp[0].titulo, temp[0].autor, temp[0].ano, temp[0].categoria);
+    printf("Livro mais recente:\nID: %d | Titulo: %s | Autor: %s | Ano: %d | Categoria: %s\n", temp[qtd_livros - 1].id, temp[qtd_livros - 1].titulo, temp[qtd_livros - 1].autor, temp[qtd_livros - 1].ano, temp[qtd_livros - 1].categoria);
+
+    ordenar_categoria(temp, qtd_livros);
+
+    char categorias[qtd_livros][50];
+    char categorias_unicas[qtd_livros][50];
+
+    i = 0;
+
+    while(i < qtd_livros){
+        strcpy(categorias[i], temp[i].categoria);
+        i++;
+    }
+
+    int qtd_categorias = remove_duplicatas_vetor_categoria(categorias, qtd_livros, categorias_unicas);
+    int qtd_por_categoria;
+
+    printf("\nQuantidade de livros por categoria:\n");
+    for(i = 0; i < qtd_categorias; i++){
+        qtd_por_categoria = 0;
+        printf("%s: ", categorias_unicas[i]);
+        for(int j = 0; j < qtd_livros; j++){
+            if(strcmp(temp[j].categoria, categorias_unicas[i]) == 0){
+                qtd_por_categoria++;
+            }
+        }
+        printf("%d\n", qtd_por_categoria);
     }
 
 }
