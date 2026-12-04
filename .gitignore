@@ -1,9 +1,0 @@
-# Executáveis
-*.exe
-*.out
-
-# Arquivos objeto
-*.o
-
-# Arquivo com instruções do projeto
-/instrucoes-projeto.txt

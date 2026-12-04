@@ -65,8 +65,12 @@ int main (){
                 remover_livro(&lista_livros, &tamanho_atual);
                 break;
             case 5:
+                salvamento_arquivo(lista_livros, tamanho_atual);
                 break;
             case 6:
+                if(carregamento_arquivo(&lista_livros, &tamanho_atual) == 1){
+                    return 0;
+                }
                 break;
             case 7:
                 break;
