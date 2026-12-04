@@ -73,17 +73,45 @@ int main (){
                 }
                 break;
             case 7:
+                gerar_relatorio(lista_livros, tamanho_atual);
                 break;
             case 8:
 
                 if(lista_livros[0].id == 0){
-                    printf("Como nao ha livros registrados, o programa foi simplesmente fechado.\n");
-                    free(lista_livros);
-                    return 0;
+                    entrada_valida = 0;
+                    mensagem_opcoes_saida_1();
+                    do {
+                    printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0): ");
+                    fgets(opcao_secundaria, 100, stdin);
+                    if(strchr(opcao_secundaria, '\n') == NULL){
+                        limpador_buffer(&caractere);
+                    }
+                    else{
+                        opcao_secundaria[strcspn(opcao_secundaria, "\n")] = '\0';
+                    }
+
+                    remove_espacos_beiradas(opcao_secundaria);
+
+                    if ((strcmp(opcao_secundaria, "8.0") == 0) || (strcmp(opcao_secundaria, "8.1") == 0)){
+                        entrada_valida = 1;
+                    } else {
+                        printf("\nOpcao invalida! Tente novamente!\n");
+                    }
+
+                    } while (!entrada_valida && caractere != EOF);
+
+                    printf("\nOpcao selecionada: %s\n", opcao_secundaria);
+                    if (strcmp(opcao_secundaria, "8.0") == 0) {
+                        free(lista_livros);
+                        return 0;
+                    } else if (strcmp(opcao_secundaria, "8.1") == 0){
+                        break;
+                    }
+
                 }
 
                 entrada_valida = 0;
-                mensagem_opcoes_saida();
+                mensagem_opcoes_saida_2();
 
                 do {
 
