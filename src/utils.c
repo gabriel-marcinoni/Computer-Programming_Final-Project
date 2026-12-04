@@ -70,10 +70,12 @@ void mensagem_opcoes_carregamento(){
     printf("6.1 - Arquivo binario;\n\n");    
 }
 
+// Limpa o buffer de entrada
 void limpador_buffer (int *ch){
     while((*ch = getchar()) != '\n' && *ch != EOF);
 }
 
+// Remove os espaços que estiverem nas extremidades da string
 void remove_espacos_beiradas (char *string){
 
     // 1. Avança o ponteiro inicial sobre os espaços do começo
@@ -91,24 +93,27 @@ void remove_espacos_beiradas (char *string){
     // 3. Termina a string no novo fim
     *fim = '\0';
 
-    // 4. Se houve espaços no início, move o conteúdo para o começo do buffer
+    // 4. Se o endereço guardado em 'inicio' é diferente do endreço guardado em 'string', move o conteúdo para o começo do buffer
     if (inicio != string) {
         memmove(string, inicio, fim - inicio + 1); // +1 para copiar o '\0'
     }
 
 }
 
+// Remove os espaços extras que estiverem entre as palavras
 void remove_espacos_entre_palavras (char *string){
     int i = 0;
     int j;
-    int len = strlen(string);
-    while(i < len){
+    int len = strlen(string); // Tamanho da string
+    while(i < len){ // Percorrendo a string
+        // Se encontrado espaço extra, move o conteúdo para a esquerda
         if((string[i] == ' ') && (string[i + 1] == ' ')){
             for(j = i; j < len; j++){
                 string[j] = string[j + 1];
             }
-            len--;
+            len--; // Consequentemente, o tamanho da string diminui (o '\0' ja se move)
         }
+        // Se não tem espaço extra, analisa o próximo elemento da string
         else{
             i++;
         }
@@ -117,6 +122,7 @@ void remove_espacos_entre_palavras (char *string){
 
 }
 
+// Auxiliar para a função qsort
 int comparar_crescente_id(const void *p1, const void *p2){
     const LIVRO *a = (const LIVRO *)p1;
     const LIVRO *b = (const LIVRO *)p2;
@@ -128,6 +134,7 @@ int comparar_crescente_id(const void *p1, const void *p2){
 
 }
 
+// Auxiliar para a função qsort
 int comparar_crescente_ano(const void *p1, const void *p2){
     const LIVRO *a = (const LIVRO *)p1;
     const LIVRO *b = (const LIVRO *)p2;
@@ -138,6 +145,7 @@ int comparar_crescente_ano(const void *p1, const void *p2){
     return (s1 > s2) - (s1 < s2); 
 }
 
+// Auxiliar para a função qsort
 int sem_diferenciar_maiuscula_minuscula_titulo(const void *p1, const void *p2){ 
     const LIVRO *a = (const LIVRO *)p1; // Como p1 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
     const LIVRO *b = (const LIVRO *)p2; // Como p2 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
@@ -162,6 +170,7 @@ int sem_diferenciar_maiuscula_minuscula_titulo(const void *p1, const void *p2){
     return (unsigned char)*s1 - (unsigned char)*s2; // se os nomes são iguais, s1 = s2, retorna 0
 }
 
+// Auxiliar para a função qsort
 int sem_diferenciar_maiuscula_minuscula_autor(const void *p1, const void *p2){ 
     const LIVRO *a = (const LIVRO *)p1; // Como p1 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
     const LIVRO *b = (const LIVRO *)p2; // Como p2 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
@@ -186,6 +195,7 @@ int sem_diferenciar_maiuscula_minuscula_autor(const void *p1, const void *p2){
     return (unsigned char)*s1 - (unsigned char)*s2; // se os nomes são iguais, s1 = s2, retorna 0
 }
 
+// Auxiliar para a função qsort
 int sem_diferenciar_maiuscula_minuscula_categoria(const void *p1, const void *p2){ 
     const LIVRO *a = (const LIVRO *)p1; // Como p1 é do tipo void, é preciso fazer um casting para endereço de const LIVRO
     const LIVRO *b = (const LIVRO *)p2; // Como p2 é do tipo void, é preciso fazer um casting para endereço de const LIVRO

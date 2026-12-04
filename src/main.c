@@ -10,9 +10,11 @@
 
 int main (){
 
+    // Inicializa o vetor
     int tamanho_atual = TAM_INICIAL;
     LIVRO *lista_livros = NULL;
     aloca_vetor(&lista_livros, tamanho_atual);
+    // Controle de erro na alocação do vetor
     if(lista_livros == NULL){
         printf("Erro! Nao foi possivel alocar o vetor de livros, e por isso o programa sera encerrado :(\n");
         return 1;
@@ -27,6 +29,7 @@ int main (){
 
     mensagem_apresentacao();
 
+    // Até que se encerre o programa, o menu principal aparecerá repetidamente
     while (1){
         
         opcao_principal = 0;    
@@ -36,7 +39,7 @@ int main (){
         // Opções do menu principal
         mensagem_opcoes();
 
-        // Testando a entrada do usuário em relação a opção
+        // Testando a entrada do usuário em relação a opção principal
         do {
 
             printf("Selecione uma opcao, digitando o numero correspondente (de 1 a 8): ");
@@ -51,6 +54,7 @@ int main (){
 
         printf("\nOpcao selecionada: %d\n", opcao_principal);
 
+        // O programa vai executar a função de acordo com a opção selecionada
         switch (opcao_principal){
             case 1:
                 cadastrar_livro(&lista_livros, &tamanho_atual);
@@ -76,10 +80,11 @@ int main (){
                 gerar_relatorio(lista_livros, tamanho_atual);
                 break;
             case 8:
-
+                // Se o vetor está vazio, o programa pedirá apenas duas opções
                 if(lista_livros[0].id == 0){
                     entrada_valida = 0;
                     mensagem_opcoes_saida_1();
+                    // Entrada da opção secundária
                     do {
                     printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0): ");
                     fgets(opcao_secundaria, 100, stdin);
@@ -101,6 +106,8 @@ int main (){
                     } while (!entrada_valida && caractere != EOF);
 
                     printf("\nOpcao selecionada: %s\n", opcao_secundaria);
+
+                    // O programa vai executar a função de acordo com a opção selecionada
                     if (strcmp(opcao_secundaria, "8.0") == 0) {
                         free(lista_livros);
                         return 0;
@@ -113,6 +120,7 @@ int main (){
                 entrada_valida = 0;
                 mensagem_opcoes_saida_2();
 
+                // Entrada da opção secundária
                 do {
 
                 printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0): ");
@@ -135,6 +143,8 @@ int main (){
                 } while (!entrada_valida && caractere != EOF);
 
                 printf("\nOpcao selecionada: %s\n", opcao_secundaria);
+
+                // O programa vai executar a função de acordo com a opção selecionada
                 if (strcmp(opcao_secundaria, "8.0") == 0) {
                     salvamento_arquivo_saida(lista_livros, tamanho_atual);
                     free(lista_livros);
