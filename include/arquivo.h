@@ -10,5 +10,6 @@ void carregar_arquivo_binario(LIVRO **lista_livros, int *tam_atual);
 
 void salvamento_arquivo(LIVRO *lista_livros, int tam_atual);
 int carregamento_arquivo(LIVRO **lista_livros, int *tam_atual);
+void salvamento_arquivo_saida(LIVRO *lista_livros, int tam_atual);
 
 #endif
