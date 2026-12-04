@@ -52,6 +52,12 @@ void mensagem_opcoes_salvamento(){
     printf("5.1 - Arquivo binario;\n\n");
 }
 
+void mensagem_opcoes_salvamento_saida(){
+    printf("Em qual tipo de arquivo deseja salvar?\n");
+    printf("8.0.0 - Arquivo de texto;\n");
+    printf("8.0.1 - Arquivo binario;\n\n");
+}
+
 void mensagem_opcoes_carregamento(){
     printf("Qual tipo de arquivo deseja carregar?\n");
     printf("6.0 - Arquivo de texto;\n");
