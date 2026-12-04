@@ -100,3 +100,28 @@ void ordenar_ano(LIVRO *vetor, int tam_atual){
     tam_ordenacao = i;
     qsort(vetor, tam_ordenacao, sizeof vetor[0], comparar_crescente_ano);
 }
+
+int remove_duplicatas_vetor_categoria(char entrada[][50], int tam, char saida[][50]){
+
+    int qtd_categorias = 0;
+
+    for(int i = 0; i < tam; i++){
+        int repetido = 0;
+
+        for (int j = 0; j < qtd_categorias; j++){
+            if(strcmp(entrada[i], saida[j]) == 0){
+                repetido = 1;
+                break;
+            }
+        }
+
+        if(!repetido){
+            strcpy(saida[qtd_categorias], entrada[i]);
+            qtd_categorias++;
+        }
+    }
+
+    return qtd_categorias;
+
+}
+

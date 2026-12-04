@@ -14,4 +14,6 @@ void ordenar_categoria(LIVRO *vetor, int tam_atual);
 void ordenar_id(LIVRO *vetor, int tam_atual);
 void ordenar_ano(LIVRO *vetor, int tam_atual);
 
+int remove_duplicatas_vetor_categoria(char entrada[][50], int tam, char saida[][50]);
+
 #endif
