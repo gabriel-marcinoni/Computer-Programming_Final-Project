@@ -75,6 +75,13 @@ int main (){
             case 7:
                 break;
             case 8:
+
+                if(lista_livros[0].id == 0){
+                    printf("Como nao ha livros registrados, o programa foi simplesmente fechado.\n");
+                    free(lista_livros);
+                    return 0;
+                }
+
                 entrada_valida = 0;
                 mensagem_opcoes_saida();
 
@@ -101,6 +108,7 @@ int main (){
 
                 printf("\nOpcao selecionada: %s\n", opcao_secundaria);
                 if (strcmp(opcao_secundaria, "8.0") == 0) {
+                    salvamento_arquivo_saida(lista_livros, tamanho_atual);
                     free(lista_livros);
                     return 0;
                 } else if (strcmp(opcao_secundaria, "8.1") == 0){
