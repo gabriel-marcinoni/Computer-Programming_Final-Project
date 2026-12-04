@@ -3,7 +3,8 @@
 
 void mensagem_apresentacao();
 void mensagem_opcoes();
-void mensagem_opcoes_saida();
+void mensagem_opcoes_saida_1();
+void mensagem_opcoes_saida_2();
 void mensagem_opcoes_listagem();
 void mensagem_opcoes_busca();
 void mensagem_opcoes_salvamento();

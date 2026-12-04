@@ -22,7 +22,13 @@ void mensagem_opcoes(){
     printf("8 - Fechar o sistema.\n\n");
 }
 
-void mensagem_opcoes_saida(){
+void mensagem_opcoes_saida_1(){
+    printf("Parece que voce quer sair do programa. O que deseja fazer? Lembre-se que ainda nao ha livros registrados.\n");
+    printf("8.0 - Sair sem salvar;\n");
+    printf("8.1 - Voltar ao menu principal.\n\n");
+}
+
+void mensagem_opcoes_saida_2(){
     printf("Parece que voce quer sair do programa. O que deseja fazer?\n");
     printf("8.0 - Salvar e sair;\n");
     printf("8.1 - Sair sem salvar;\n");
