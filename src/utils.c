@@ -46,6 +46,18 @@ void mensagem_opcoes_busca(){
     printf("3.2 - Busca por categoria.\n\n");
 }
 
+void mensagem_opcoes_salvamento(){
+    printf("Em qual tipo de arquivo deseja salvar?\n");
+    printf("5.0 - Arquivo de texto;\n");
+    printf("5.1 - Arquivo binario;\n\n");
+}
+
+void mensagem_opcoes_carregamento(){
+    printf("Qual tipo de arquivo deseja carregar?\n");
+    printf("6.0 - Arquivo de texto;\n");
+    printf("6.1 - Arquivo binario;\n\n");    
+}
+
 void limpador_buffer (int *ch){
     while((*ch = getchar()) != '\n' && *ch != EOF);
 }
