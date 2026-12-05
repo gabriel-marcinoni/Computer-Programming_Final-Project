@@ -57,8 +57,8 @@ int carregar_arquivo_texto(LIVRO **lista_livros, int *tam_atual){
     char linha[260];
 
     while (fgets(linha, sizeof linha, fp)){ // A string 'linha' recebe cada linha do arquivo de texto
-        linha[strcspn(linha, "\n")] = '\0'; // Muda o '\n' do final da string 'linha' e muda para '\0'
-        if (sscanf(linha, " %d|%99[^|]|%99[^|]|%d|%49[^|]\n", &(*lista_livros)[i].id, (*lista_livros)[i].titulo, (*lista_livros)[i].autor, &(*lista_livros)[i].ano, (*lista_livros)[i].categoria) == 5){ // Escaneia os valores por meio da string 'linha'
+        linha[strcspn(linha, "\r\n")] = '\0'; // Muda o '\r\n' do final da string 'linha' e muda para '\0'
+        if (sscanf(linha, " %d|%99[^|]|%99[^|]|%d|%49[^|]", &(*lista_livros)[i].id, (*lista_livros)[i].titulo, (*lista_livros)[i].autor, &(*lista_livros)[i].ano, (*lista_livros)[i].categoria) == 5){ // Escaneia os valores por meio da string 'linha'
             i++;
             if ((*lista_livros)[*tam_atual - 1].id != 0){ // Faltou espaço? Aumenta o vetor de tamanho!
                 if(aumenta_vetor(lista_livros, tam_atual) == 0){ 
