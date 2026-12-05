@@ -58,7 +58,7 @@ int carregar_arquivo_texto(LIVRO **lista_livros, int *tam_atual){
 
     while (fgets(linha, sizeof linha, fp)){ // A string 'linha' recebe cada linha do arquivo de texto
         linha[strcspn(linha, "\n")] = '\0'; // Muda o '\n' do final da string 'linha' e muda para '\0'
-        if (sscanf(linha, " %d|%99[^|]|%99[^|]|%d|%99[^|]\n", &(*lista_livros)[i].id, (*lista_livros)[i].titulo, (*lista_livros)[i].autor, &(*lista_livros)[i].ano, (*lista_livros)[i].categoria) == 5){ // Escaneia os valores por meio da string 'linha'
+        if (sscanf(linha, " %d|%99[^|]|%99[^|]|%d|%49[^|]\n", &(*lista_livros)[i].id, (*lista_livros)[i].titulo, (*lista_livros)[i].autor, &(*lista_livros)[i].ano, (*lista_livros)[i].categoria) == 5){ // Escaneia os valores por meio da string 'linha'
             i++;
             if ((*lista_livros)[*tam_atual - 1].id != 0){ // Faltou espaço? Aumenta o vetor de tamanho!
                 if(aumenta_vetor(lista_livros, tam_atual) == 0){ 
@@ -103,7 +103,7 @@ int carregar_arquivo_binario(LIVRO **lista_livros, int *tam_atual){
 
     // Se não encontra o arquivo, a função retorna 1
     if (fp == NULL){
-        fprintf(stderr, "Nao foi possivel salvar o arquivo binario!\n");
+        fprintf(stderr, "Nao foi possivel localizar um arquivo de texto chamado 'livros.dat'!\n");
         return 1;
     }
 
@@ -218,7 +218,7 @@ int carregamento_arquivo(LIVRO **lista_livros, int *tam_atual){
     }
     inicializa_vetor(*lista_livros, *tam_atual);
 
-    int resultado_carregamento;
+    int resultado_carregamento = 1; // Assuma que o carregamento deu errado, até que se diga o contrário
     
     if (strcmp(opcao_secundaria, "6.0") == 0) {
         resultado_carregamento = carregar_arquivo_texto(lista_livros, tam_atual);        
@@ -236,40 +236,14 @@ int carregamento_arquivo(LIVRO **lista_livros, int *tam_atual){
 
         // Reinicia o vetor
         free(*lista_livros);
-        *lista_livros = NULL;
-        *tam_atual = TAM_INICIAL;
-        aloca_vetor(lista_livros, *tam_atual);
-        // Se não der nem pra alocar o vetor, o programa vai ser encerrado na função main
-        if(*lista_livros == NULL){
-            printf("Erro! Nao foi possivel alocar o vetor, e por isso o programa sera encerrado!\n");
-            return 1;
-        }
-        inicializa_vetor(*lista_livros, *tam_atual);
-
-        // Registrar os dados novamente
+        *lista_livros = backup;
         *tam_atual = tam_backup;
-        int i = 0;
 
-        while ((i < *tam_atual) || ((backup[i].id != 0))){
-            (*lista_livros)[i].id = backup[i].id;
-            strcpy((*lista_livros)[i].titulo, backup[i].titulo);
-            strcpy((*lista_livros)[i].autor, backup[i].autor);
-            (*lista_livros)[i].ano = backup[i].ano;
-            strcpy((*lista_livros)[i].categoria, backup[i].categoria);
-
-            if ((*lista_livros)[*tam_atual - 1].id != 0){
-                if(aumenta_vetor(lista_livros, tam_atual) == 0){
-                    printf("Erro! Nao foi possivel salvar mais livros!\n");
-                    return 0;
-                }
-            }
-
-            i++;
-        }
+        return 0; // Não precisa liberar backup ao restaurar os dados anteriores
  
     }
 
-    // Liberar a memória do backup
+    // Liberar a memória do backup, caso a leitura de arquivo tenha sido feita com sucesso
     free(backup);
 
     // Se deu tudo certo, retorna 0
