@@ -2,41 +2,61 @@
 CC = gcc
 
 # Define compilation flags
-# -Wall: Enable all common warnings
+# -std=c11: Compile using the ISO C11 standard
+# -Wall: Enable all common warnings messages
+# -Wextra: Enable extra warning messages beyond -Wall
 # -g: Include debugging information
-CFLAGS = -Wall -g -Iinclude
+# -Iinclude: Add "include/" to the header search path (for #include "..." lookups)
+# -MMD: Generate .d dependency files listing user headers (not system ones)
+# -MP: Add phony targets to .d files so missing headers don't break the build
+CFLAGS = -std=c11 -Wall -Wextra -g -Iinclude -MMD -MP
+
+LDFLAGS =
+LDLIBS =
+
+# Depends of the operation system
+ifeq ($(OS),Windows_NT)
+    EXE = .exe
+    RM = del /Q /F
+    NULL = 2>nul
+	FIX_PATH = $(subst /,\,$(1))
+else
+    EXE =
+    RM = rm -f
+    NULL = 2>/dev/null
+    FIX_PATH = $(1)
+endif
 
 # Define the executable name
-TARGET = projetofinal_gerenciamento-livros
+TARGET = projetofinal_gerenciamento-livros$(EXE)
 
 # Define the source files
 SRCS = src/main.c src/arquivo.c src/livro.c src/utils.c src/vetor.c
 
 # Automatically generate object file names from source files
 OBJS = $(SRCS:.c=.o)
+DEPS = $(OBJS:.o=.d)
 
 # Default target: builds the executable
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) $^ -o $@
+	$(CC) $(OBJS) -o $@ $(LDFLAGS) $(LDLIBS)
 
 # Rule to compile C source files into object files
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# Clean target: removes generated files
-ifeq ($(OS),Windows_NT)
-    RM = del /Q /F
-	FIX_PATH = $(subst /,\\,$(1))
-    # Garante que o executável termine com .exe no Windows
-    TARGET_NAME = $(TARGET).exe
-else
-    RM = rm -f
-    FIX_PATH = $(1)
-    TARGET_NAME = $(TARGET)
-endif
+debug: CFLAGS  += -fsanitize=address,undefined -fno-omit-frame-pointer
+debug: LDFLAGS += -fsanitize=address,undefined
+debug: clean all
 
-.PHONY: clean
+run: all
+	$(call FIX_PATH,./$(TARGET))
+
 clean:
-	$(RM) $(call FIX_PATH,$(TARGET_NAME) $(OBJS))
+	-$(RM) $(call FIX_PATH,$(TARGET) $(OBJS) $(DEPS)) $(NULL)
+
+-include $(DEPS)
+
+.PHONY: all debug run clean
