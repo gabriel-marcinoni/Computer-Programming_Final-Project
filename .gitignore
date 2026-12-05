@@ -3,8 +3,9 @@
 *.out
 /projetofinal_gerenciamento-livros
 
-# Arquivos objeto
+# Arquivos objeto e Arquivos de dependência
 *.o
+*.d
 
 # Arquivo com instruções do projeto
 /instrucoes-projeto.txt
