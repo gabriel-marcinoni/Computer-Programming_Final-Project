@@ -6,7 +6,7 @@
 
 void mensagem_apresentacao(){
     printf("Ola! Seja bem-vindo(a) ao Sistema de Gerenciamento de Biblioteca!\n");
-    printf("Nesse sistema, voce podera cadastrar livros, alem de lista-los, armazena-los ou remove-los, caso necessario!\n");
+    printf("Nesse sistema, voce podera cadastrar, listar, ordenar, consultar, remover, salvar e carregar livros!\n");
     printf("Vamos nessa?\n");
 }
 

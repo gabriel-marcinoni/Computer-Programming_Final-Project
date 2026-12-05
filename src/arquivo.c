@@ -262,7 +262,7 @@ void salvamento_arquivo_saida(LIVRO *lista_livros, int tam_atual){
     // Entrada da opção secundária
     do {
 
-        printf("Selecione uma opcao, digitando a string correspondente (ex: 5.0): ");
+        printf("Selecione uma opcao, digitando a string correspondente (ex: 8.0.0): ");
         fgets(opcao_secundaria, 100, stdin);
         if(strchr(opcao_secundaria, '\n') == NULL){
             limpador_buffer(&caractere);
